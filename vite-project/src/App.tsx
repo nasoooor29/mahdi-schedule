@@ -3,20 +3,9 @@ import { getSectionById, validSchedules } from "./lib/schedule";
 
 function App() {
   const [count, setCount] = useState(0);
-  const [schedule, setSchedule] = useState(validSchedules[count]);
-  // const sec = getSectionById(schedule.sections[0]);
-  // table from sun to thu
-  // from 8:00 AM to 8:00 PM
+  const [schedule, setSchedule] = useState(validSchedules[0]);
 
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
 
   const startHour = 8;
   const endHour = 20;
@@ -32,13 +21,26 @@ function App() {
     return `${hour12}:00 ${period}`;
   }
 
+  // Update schedule when count changes
+  function handlePrev() {
+    setCount((prev) => {
+      const newCount = prev > 0 ? prev - 1 : validSchedules.length - 1;
+      setSchedule(validSchedules[newCount]);
+      return newCount;
+    });
+  }
+  function handleNext() {
+    setCount((prev) => {
+      const newCount = prev < validSchedules.length - 1 ? prev + 1 : 0;
+      setSchedule(validSchedules[newCount]);
+      return newCount;
+    });
+  }
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-indigo-100 font-sans">
       <button
-        onClick={() => {
-          setCount((prev) => (prev > 0 ? prev - 1 : validSchedules.length - 1));
-          setSchedule(validSchedules[count]);
-        }}
+        onClick={handlePrev}
         className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
       >
         Previous
@@ -47,10 +49,7 @@ function App() {
         Schedule {count + 1} of {validSchedules.length}
       </span>
       <button
-        onClick={() => {
-          setCount((prev) => (prev < validSchedules.length - 1 ? prev + 1 : 0));
-          setSchedule(validSchedules[count]);
-        }}
+        onClick={handleNext}
         className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
       >
         Next
@@ -79,20 +78,16 @@ function App() {
           {hours.map((hour, i) => (
             <tr key={i}>
               <td
-                className={`$${i % 2 === 0 ? "bg-slate-100" : "bg-indigo-100"} border-r border-indigo-100 px-3 py-2 text-center font-medium text-indigo-500`}
+                className={`${i % 2 === 0 ? "bg-slate-100" : "bg-indigo-100"} border-r border-indigo-100 px-3 py-2 text-center font-medium text-indigo-500`}
               >
                 {formatHour(hour)}
               </td>
-              {days.map((_, j) => (
+              {days.map((day, j) => (
                 <td
                   key={j}
-                  className={`$${i % 2 === 0 ? "bg-slate-50" : "bg-white"} ${j === 6 ? "" : "border-indigo-100"} ${i === hours.length - 1 ? "" : "border-b border-indigo-100"} border-r px-3 py-2 text-center text-lg text-indigo-500`}
+                  className={`${i % 2 === 0 ? "bg-slate-50" : "bg-white"} ${j === days.length - 1 ? "" : "border-indigo-100"} ${i === hours.length - 1 ? "" : "border-b border-indigo-100"} border-r px-3 py-2 text-center text-lg text-indigo-500`}
                 >
-                  {Math.random() > 0.5 ? (
-                    <span className="inline-block h-6 w-6 rounded-full bg-indigo-500 text-base leading-6 font-bold text-white shadow-md">
-                      X
-                    </span>
-                  ) : null}
+                  {schedule[day.toLocaleLowerCase()][i]}
                 </td>
               ))}
             </tr>
