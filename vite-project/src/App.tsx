@@ -87,7 +87,10 @@ function App() {
                   key={j}
                   className={`${i % 2 === 0 ? "bg-slate-50" : "bg-white"} ${j === days.length - 1 ? "" : "border-indigo-100"} ${i === hours.length - 1 ? "" : "border-b border-indigo-100"} border-r px-3 py-2 text-center text-lg text-indigo-500`}
                 >
-                  {schedule[day.toLocaleLowerCase()][i]}
+                  {
+                    getSectionById(schedule[day.toLocaleLowerCase()][i])
+                      ?.courseTitle
+                  }
                 </td>
               ))}
             </tr>
