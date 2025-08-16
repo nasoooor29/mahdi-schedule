@@ -98,7 +98,11 @@ export const getArr = () => {
   };
 };
 
-export const getArrTimeArrPos = (startTime: string, endTime: string) => {
+export const getArrTimeArrPos = (
+  startTime: string,
+  endTime: string,
+  id: Number,
+) => {
   const START_HOUR = 8; // index 0 = 8:00
   const END_HOUR = 20; // last index = 20:00 (exclusive)
 
@@ -131,7 +135,7 @@ export const getArrTimeArrPos = (startTime: string, endTime: string) => {
     if (overlapEnd > overlapStart) {
       const duration = overlapEnd - overlapStart;
       if (duration >= 30) {
-        arr[hour - START_HOUR] = 1;
+        arr[hour - START_HOUR] = id;
       }
     }
   }

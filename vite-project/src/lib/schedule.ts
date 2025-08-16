@@ -54,11 +54,12 @@ const schedules = combinations.map((comb) => {
     section?.meetingsFaculty.map((meeting) => {
       const start = convertToTimeFormat(meeting.meetingTime.beginTime);
       const end = convertToTimeFormat(meeting.meetingTime.endTime);
-      const filledArr = getArrTimeArrPos(start, end);
+      const filledArr = getArrTimeArrPos(start, end, section.id);
       const day = findDay(meeting.meetingTime);
       if (!day) return;
       filledArr.forEach((val, idx) => {
-        if (val === 1 && schedule[day][idx] === 1) {
+        console.log(val);
+        if (val !== 0 && schedule[day][idx] !== 0) {
           haveConflict = true;
         }
         schedule[day][idx] = schedule[day][idx] || val;
