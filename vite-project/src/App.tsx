@@ -4,6 +4,12 @@ import { getSectionById, validSchedules } from "./lib/schedule";
 function App() {
   const [count, setCount] = useState(0);
   const [schedule, setSchedule] = useState(validSchedules[0]);
+  const things = schedule.sections
+    .map(
+      (id) =>
+        `${getSectionById(id)?.courseNumber} ${getSectionById(id)?.sequenceNumber}`,
+    )
+    .join(", ");
 
   const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
 
@@ -39,24 +45,51 @@ function App() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-indigo-100 font-sans">
-      <button
-        onClick={handlePrev}
-        className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
-      >
-        Previous
-      </button>
-      <span className="text-lg font-semibold text-indigo-700">
-        Schedule {count + 1} of {validSchedules.length}
-      </span>
-      <button
-        onClick={handleNext}
-        className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
-      >
-        Next
-      </button>
+      <div className="mb-6 flex w-full max-w-4xl items-center justify-between px-4">
+        <button
+          onClick={handlePrev}
+          className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
+        >
+          Previous
+        </button>
+        <span className="text-lg font-semibold text-indigo-700">
+          Schedule {count + 1} of {validSchedules.length}
+        </span>
+        <button
+          onClick={handleNext}
+          className="rounded bg-indigo-500 px-4 py-2 text-white hover:bg-indigo-600"
+        >
+          Next
+        </button>
+      </div>
+      <div className="flex space-y-6">
+        {schedule.sections.map((sec) => {
+          const section = getSectionById(sec);
+
+          return (
+            <div
+              key={section?.id}
+              className="h-28 rounded-lg border border-gray-200 bg-white p-6 shadow-md"
+            >
+              <p className="mb-2 text-lg font-semibold text-gray-800">
+                {section?.courseTitle}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {section?.faculty.map((c) => (
+                  <span
+                    key={c.displayName}
+                    className="inline-block rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-800"
+                  >
+                    {c.displayName}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
       <h1 className="mb-6 text-3xl font-bold text-indigo-500">
         Weekly Schedule
-        {JSON.stringify(schedule.sections)}
       </h1>
       <table className="min-w-[700px] border-separate border-spacing-0 overflow-hidden rounded-xl bg-white shadow-lg">
         <thead>
