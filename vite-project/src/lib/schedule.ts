@@ -1,7 +1,6 @@
-import a1 from "./data/1.json";
-import a2 from "./data/2.json";
-import a3 from "./data/3.json";
-import type { Weekday } from "./types";
+import a1 from "../data/1.json";
+import a2 from "../data/2.json";
+import a3 from "../data/3.json";
 import {
   convertToTimeFormat,
   findDay,
@@ -51,7 +50,7 @@ const schedules = combinations.map((comb) => {
     if (haveConflict) return;
     const section = getCourseById(miniSection.id);
     if (!section) return;
-    schedule.sections.push(`${section.courseNumber}-${section.sequenceNumber}`);
+    schedule.sections.push(miniSection.id);
     section?.meetingsFaculty.map((meeting) => {
       const start = convertToTimeFormat(meeting.meetingTime.beginTime);
       const end = convertToTimeFormat(meeting.meetingTime.endTime);
@@ -69,7 +68,9 @@ const schedules = combinations.map((comb) => {
   if (haveConflict) return null;
   return schedule;
 });
-const validSchedules = schedules.filter((schedule) => schedule !== null);
+export const getSectionById = (id: Number) =>
+  filterd.find((course) => course.id === id);
+export const validSchedules = schedules.filter((schedule) => schedule !== null);
 console.log("Total schedules:", schedules.length);
 console.log("Valid schedules:", validSchedules.length);
 // // just prints
@@ -86,4 +87,3 @@ console.log("Valid schedules:", validSchedules.length);
 //   });
 // });
 //
-

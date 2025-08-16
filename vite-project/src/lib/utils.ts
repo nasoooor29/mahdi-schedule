@@ -83,7 +83,6 @@ export function generateCombinations(arr: CourseSection[]): CourseSection[][] {
   return cartesian(grouped);
 }
 
-import w from "./data/1.json";
 import type { Weekday } from "./types";
 export const getArr = () => {
   const arr: Array<Number> = [];
