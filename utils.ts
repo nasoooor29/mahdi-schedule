@@ -48,13 +48,12 @@ export const findDay = (obj: {
   tuesday: boolean;
   wednesday: boolean;
   thursday: boolean;
-}): string => {
-  if (obj.sunday) return "Sunday";
-  if (obj.monday) return "Monday";
-  if (obj.tuesday) return "Tuesday";
-  if (obj.wednesday) return "Wednesday";
-  if (obj.thursday) return "Thursday";
-  return "wtf";
+}): Weekday | undefined => {
+  if (obj.sunday) return "sunday";
+  if (obj.monday) return "monday";
+  if (obj.tuesday) return "tuesday";
+  if (obj.wednesday) return "wednesday";
+  if (obj.thursday) return "thursday";
 };
 
 type CourseSection = {
@@ -85,8 +84,9 @@ export function generateCombinations(arr: CourseSection[]): CourseSection[][] {
 }
 
 import w from "./data/1.json";
+import type { Weekday } from "./types";
 export const getArr = () => {
-  const arr: Array<(typeof w.data)[0]> = [];
+  const arr: Array<Number> = [];
   return {
     sections: arr,
     sunday: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],

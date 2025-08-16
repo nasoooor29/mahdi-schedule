@@ -44,7 +44,6 @@ const getCourseById = (id: Number) =>
 
 const combinations = generateCombinations(filterd);
 
-console.log("Total combinations:", combinations.length);
 const schedules = combinations.map((comb) => {
   const schedule = getArr();
   let haveConflict = false;
@@ -52,28 +51,18 @@ const schedules = combinations.map((comb) => {
     if (haveConflict) return;
     const section = getCourseById(miniSection.id);
     if (!section) return;
-    schedule.sections.push(section?.id);
-    const days = section?.meetingsFaculty.map((meeting) => {
+    schedule.sections.push(`${section.courseNumber}-${section.sequenceNumber}`);
+    section?.meetingsFaculty.map((meeting) => {
       const start = convertToTimeFormat(meeting.meetingTime.beginTime);
       const end = convertToTimeFormat(meeting.meetingTime.endTime);
       const filledArr = getArrTimeArrPos(start, end);
-      return {
-        meeting: meeting,
-        arr: filledArr,
-        day: findDay(meeting.meetingTime),
-      };
-    });
-    const getDay = (day: Weekday) =>
-      days?.find((d) => d.day.toLowerCase() === day.toLowerCase());
-
-    Object.keys(schedule).forEach((day) => {
-      const filledDay = getDay(day as Weekday);
-      if (!filledDay) return;
-      filledDay.arr.forEach((pos, idx) => {
-        if (schedule[day as Weekday][idx] === 1) {
+      const day = findDay(meeting.meetingTime);
+      if (!day) return;
+      filledArr.forEach((val, idx) => {
+        if (val === 1 && schedule[day][idx] === 1) {
           haveConflict = true;
         }
-        schedule[day as Weekday][idx] = 1;
+        schedule[day][idx] = schedule[day][idx] || val;
       });
     });
   });
@@ -81,6 +70,7 @@ const schedules = combinations.map((comb) => {
   return schedule;
 });
 const validSchedules = schedules.filter((schedule) => schedule !== null);
+console.log("Total schedules:", schedules.length);
 console.log("Valid schedules:", validSchedules.length);
 // // just prints
 // filterd.forEach((course) => {
